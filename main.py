@@ -81,6 +81,8 @@ def main() -> None:
 
     submission.to_csv("data/processed/submission.csv", index=False)
 
+    print("Done. Submission saved to data/processed/submission.csv")
+
 
 if __name__ == "__main__":
     main()

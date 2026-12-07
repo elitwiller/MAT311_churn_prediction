@@ -1,7 +1,18 @@
 import pandas as pd
 import seaborn as sns
 import matplotlib.pyplot as plt
-from sklearn.metrics import confusion_matrix, accuracy_score, precision_score, recall_score, f1_score
+from sklearn.metrics import confusion_matrix, accuracy_score, precision_score, recall_score, f1_score, roc_auc_score, roc_curve
+
+def plot_k_search(knn_results: pd.DataFrame):
+    """Plot validation accuracy, F1, and AUC against k"""
+    plt.plot(knn_results["k"], knn_results["accuracy"], marker="o", label="Accuracy")
+    plt.plot(knn_results["k"], knn_results["f1"], marker="o", label="F1")
+    plt.plot(knn_results["k"], knn_results["auc"], marker="o", label="AUC")
+    plt.xlabel("k")
+    plt.ylabel("Validation score")
+    plt.title("KNN performance vs. k")
+    plt.legend()
+    plt.show()
 
 def plot_confusion_matrices(y_val, y_pred_baseline, y_pred_knn, y_pred_tree):
     """Plot confusion matrices for all models"""
@@ -19,6 +30,10 @@ def plot_confusion_matrices(y_val, y_pred_baseline, y_pred_knn, y_pred_tree):
 
     sns.heatmap(conf_tree, annot=True, fmt="d", cmap="Greens", ax=axes[2])
     axes[2].set_title("Decision Tree")
+
+    for ax in axes:
+        ax.set_xlabel("Predicted")
+        ax.set_ylabel("Actual")
 
     plt.tight_layout()
     plt.show()
@@ -59,11 +74,19 @@ def plot_performance_comparision(y_val, y_pred_baseline, y_pred_knn, y_pred_tree
     plt.tight_layout()
     plt.show()
 
-if __name__ == "__main__":
-    from src.data.load_data import load_dataset
-    from src.data.preprocess import clean_dataset
-    from src.models.baseline_model import train_baseline_model
-    from src.models.knn_model import train_knn_model
-    from src.models.decision_tree_model import train_decision_tree_model
+def plot_roc_curves(y_val, base_prob, knn_prob, tree_prob):
+    """Plot the ROC curves of all three models"""
+    fpr_base, tpr_base, _ = roc_curve(y_val, base_prob)
+    fpr_knn, tpr_knn, _ = roc_curve(y_val, knn_prob)
+    fpr_tree, tpr_tree, _ = roc_curve(y_val, tree_prob)
 
-    pass
+    plt.figure(figsize=(7, 6))
+    plt.plot(fpr_base, tpr_base, label=f"Baseline (AUC = {roc_auc_score(y_val, base_prob):.3f})")
+    plt.plot(fpr_knn, tpr_knn, label=f"KNN (AUC = {roc_auc_score(y_val, knn_prob):.3f})")
+    plt.plot(fpr_tree, tpr_tree, label=f"Decision Tree (AUC = {roc_auc_score(y_val, tree_prob):.3f})")
+    plt.plot([0, 1], [0, 1], "k--", label="Random guess")
+    plt.xlabel("False positive rate")
+    plt.ylabel("True positive rate")
+    plt.title("ROC Curves - Validation Set")
+    plt.legend(loc="lower right")
+    plt.show()

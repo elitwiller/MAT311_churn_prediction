@@ -6,9 +6,9 @@ def clean_dataset(df: pd.DataFrame) -> pd.DataFrame:
     # Clean dataset
     df = df.copy()
 
-    df["Support Calls"] = df["Support Calls"].replace({
+    df["Support Calls"] = pd.to_numeric(df["Support Calls"].replace({
         "none": 0
-    })
+    }), errors="coerce")
 
     last_payment = pd.to_datetime(df["Last Payment Date"], format="%m-%d")
     last_due = pd.to_datetime(df["Last Due Date"], format="%m-%d")

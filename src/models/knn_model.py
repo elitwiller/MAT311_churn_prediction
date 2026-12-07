@@ -3,7 +3,7 @@ from sklearn.metrics import accuracy_score, f1_score, roc_auc_score
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.preprocessing import StandardScaler
 
-def scale_features(X_train: pd.DataFrame, X_val: pd.DataFrame, X_test: pd.DataFrame):
+def scale_features(X_train: pd.DataFrame, X_val: pd.DataFrame):
     """Standardize features"""
     scaler = StandardScaler()
     X_train_scaled = scaler.fit_transform(X_train)

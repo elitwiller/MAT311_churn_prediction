@@ -3,6 +3,7 @@
 Predicting whether a customer will churn (final project in MAT 311 - Intro to Data Science). This project cleans the data, builds features, and compares three models (baseline vs knn vs decision tree classifier). The best models predictions are submitted to a Kaggle competition.
 
 **Author:** Evan Litwiller
+
 **Kaggle Score:** 0.94660
 
 ## Datasets
